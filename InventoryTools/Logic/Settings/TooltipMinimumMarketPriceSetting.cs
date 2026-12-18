@@ -24,7 +24,7 @@ namespace InventoryTools.Logic.Settings
         public override string WizardName { get; } = "Market Price";
 
         public override string HelpText { get; set; } =
-            "When hovering an item, should the tooltip contain the minimum market price for both NQ and HQ. Please make sure 'Automatically download prices' is enabled.";
+            "일반과 고품질의 장터 최저가를 표시합니다. 가격 자동 다운로드를 켜 두세요.";
 
         public override string Version => "1.7.0.0";
 

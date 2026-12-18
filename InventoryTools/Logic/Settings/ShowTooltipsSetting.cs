@@ -21,7 +21,7 @@ namespace InventoryTools.Logic.Settings
         public override string Name { get; set; } = "Enable Tooltip Tweaks?";
 
         public override string HelpText { get; set; } =
-            "Disable/enable the entire tooltip modification system for the plugin. If this is off, no changes will be made to your item's tooltips.";
+            "Allagan Tools가 아이템 툴팁에 추가 정보를 표시할지 설정합니다.";
         
         public override string Version => "1.7.0.0";
 

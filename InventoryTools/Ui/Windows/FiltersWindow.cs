@@ -117,7 +117,7 @@ namespace InventoryTools.Ui
         public override void Initialize()
         {
             Key = "filters";
-            WindowName = "Items";
+            WindowName = "아이템###Items";
             _settingsMenu = new PopupMenu("configMenu", PopupMenu.PopupMenuButtons.All,
                 new List<PopupMenu.IPopupMenuItem>()
                 {
@@ -134,24 +134,24 @@ namespace InventoryTools.Ui
                     new PopupMenu.PopupMenuItemSelectable("Retainer Ventures Window", "ventures",
                         OpenRetainerVenturesWindow, "Open the retainer ventures window."),
                     new PopupMenu.PopupMenuItemSeparator(),
-                    new PopupMenu.PopupMenuItemSelectable("Help", "help", OpenHelpWindow, "Open the help window."),
+                    new PopupMenu.PopupMenuItemSelectable("도움말", "help", OpenHelpWindow, "Open the help window."),
                 });
 
             _tabLayout = Utils.GenerateRandomId();
             _addFilterMenu = new PopupMenu("addFilter", PopupMenu.PopupMenuButtons.LeftRight,
                 new List<PopupMenu.IPopupMenuItem>()
                 {
-                    new PopupMenu.PopupMenuItemSelectableAskName("Search List", "adf1", "New Search List",
+                    new PopupMenu.PopupMenuItemSelectableAskName("검색 목록", "adf1", "New Search List",
                         AddSearchFilter,
                         "This will create a new list that let's you search for specific items within your characters and retainers inventories."),
-                    new PopupMenu.PopupMenuItemSelectableAskName("Sort List", "af2", "New Sort List", AddSortFilter,
+                    new PopupMenu.PopupMenuItemSelectableAskName("정리 목록", "af2", "New Sort List", AddSortFilter,
                         "This will create a new list that let's you search for specific items within your characters and retainers inventories then determine where they should be moved to."),
-                    new PopupMenu.PopupMenuItemSelectableAskName("Game Item List", "af3", "New Game Item List",
+                    new PopupMenu.PopupMenuItemSelectableAskName("게임 아이템 목록", "af3", "New Game Item List",
                         AddGameItemFilter, "This will create a list that lets you search for all items in the game."),
-                    new PopupMenu.PopupMenuItemSelectableAskName("History List", "af4", "New History List",
+                    new PopupMenu.PopupMenuItemSelectableAskName("기록 목록", "af4", "New History List",
                         AddHistoryFilter,
                         "This will create a list that lets you view historical data of how your inventory has changed."),
-                    new PopupMenu.PopupMenuItemSelectableAskName("Curated List", "af5", "New Curated List",
+                    new PopupMenu.PopupMenuItemSelectableAskName("사용자 지정 목록", "af5", "새 사용자 지정 목록",
                         AddCuratedFilter, "This will create a list that lets you add individual items to it manually."),
                 });
             _menuWindows = _context.Resolve<IEnumerable<IMenuWindow>>().OrderBy(c => c.GenericName).Where(c => c.GetType() != this.GetType());
@@ -297,7 +297,7 @@ namespace InventoryTools.Ui
                 _popupMenus[configuration] = new PopupMenu("fm" + configuration.Key, PopupMenu.PopupMenuButtons.Right,
                     new List<PopupMenu.IPopupMenuItem>()
                     {
-                        new PopupMenu.PopupMenuItemSelectable("Edit", "ef_" + configuration.Key, EditFilter,
+                        new PopupMenu.PopupMenuItemSelectable("편집", "ef_" + configuration.Key, EditFilter,
                             "Edit the filter."),
                         new PopupMenu.PopupMenuItemSelectableAskName("Duplicate", "df_" + configuration.Key,
                             configuration.Name, DuplicateFilter, "Duplicate the filter."),
@@ -547,26 +547,26 @@ namespace InventoryTools.Ui
             {
                 if (menuBar)
                 {
-                    using (var menu = ImRaii.Menu("File"))
+                    using (var menu = ImRaii.Menu("파일"))
                     {
                         if (menu)
                         {
-                            if (ImGui.MenuItem("Configuration"))
+                            if (ImGui.MenuItem("설정"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(ConfigurationWindow)));
                             }
 
-                            if (ImGui.MenuItem("Changelog"))
+                            if (ImGui.MenuItem("변경 내역"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(ChangelogWindow)));
                             }
 
-                            if (ImGui.MenuItem("Help"))
+                            if (ImGui.MenuItem("도움말"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(HelpWindow)));
                             }
 
-                            if (ImGui.MenuItem("Enable Verbose Logging", "",
+                            if (ImGui.MenuItem("상세 로그 사용", "",
                                     this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose))
                             {
                                 if (this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose)
@@ -579,12 +579,12 @@ namespace InventoryTools.Ui
                                 }
                             }
 
-                            if (ImGui.MenuItem("Generate Support Dump"))
+                            if (ImGui.MenuItem("지원용 진단 정보 생성"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(SupportDumpWindow)));
                             }
 
-                            if (ImGui.MenuItem("Report a Issue"))
+                            if (ImGui.MenuItem("문제 신고"))
                             {
                                 "https://github.com/Critical-Impact/InventoryTools".OpenBrowser();
                             }
@@ -594,31 +594,31 @@ namespace InventoryTools.Ui
                                 "https://ko-fi.com/critical_impact".OpenBrowser();
                             }
 
-                            if (ImGui.MenuItem("Close"))
+                            if (ImGui.MenuItem("닫기"))
                             {
                                 this.IsOpen = false;
                             }
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Edit"))
+                    using (var menu = ImRaii.Menu("편집"))
                     {
                         if (menu)
                         {
                             if (this.SelectedConfiguration != null)
                             {
-                                if (ImGui.MenuItem("Clear Search"))
+                                if (ImGui.MenuItem("검색 지우기"))
                                 {
                                     _tableService.GetListTable(SelectedConfiguration).ClearFilters();
                                 }
 
                                 ImGui.Separator();
 
-                                using (var copyListContentsMenu = ImRaii.Menu("Copy List Contents"))
+                                using (var copyListContentsMenu = ImRaii.Menu("목록 내용 복사"))
                                 {
                                     if (copyListContentsMenu)
                                     {
-                                        if (ImGui.MenuItem("Teamcraft Format"))
+                                        if (ImGui.MenuItem("Teamcraft 형식"))
                                         {
                                             var searchResults = _tableService.GetListTable(SelectedConfiguration)
                                                 .SearchResults;
@@ -627,7 +627,7 @@ namespace InventoryTools.Ui
                                             _chatUtilities.Print("The list's contents were copied to your clipboard.");
                                         }
 
-                                        if (ImGui.MenuItem("JSON Format"))
+                                        if (ImGui.MenuItem("JSON 형식"))
                                         {
                                             var itemTable = _tableService.GetListTable(SelectedConfiguration);
                                             _clipboardService.CopyToClipboard(itemTable.ExportToJson());
@@ -636,7 +636,7 @@ namespace InventoryTools.Ui
                                 }
 
                                 if (SelectedConfiguration.FilterType == FilterType.CuratedList &&
-                                    ImGui.MenuItem("Paste List Contents"))
+                                    ImGui.MenuItem("목록 내용 붙여넣기"))
                                 {
                                     var importedList =
                                         _importExportService.FromTCString(_clipboardService.PasteFromClipboard(),
@@ -654,7 +654,7 @@ namespace InventoryTools.Ui
                                 }
 
                                 if (SelectedConfiguration.FilterType == FilterType.CuratedList &&
-                                    ImGui.MenuItem("Clear List"))
+                                    ImGui.MenuItem("목록 비우기"))
                                 {
                                     _popupService.AddPopup(new ConfirmPopup(GetType(), "craftListDelete",
                                         "Are you sure you want to clear this curated list?",
@@ -668,7 +668,7 @@ namespace InventoryTools.Ui
                                 }
 
                                 ImGui.Separator();
-                                using (var addCraftListMenu = ImRaii.Menu("Add to Craft List"))
+                                using (var addCraftListMenu = ImRaii.Menu("제작 목록에 추가"))
                                 {
                                     if (addCraftListMenu)
                                     {
@@ -702,10 +702,10 @@ namespace InventoryTools.Ui
                                             ImGui.Separator();
                                         }
 
-                                        if (ImGui.MenuItem("New Craft List"))
+                                        if (ImGui.MenuItem("새 제작 목록"))
                                         {
                                             _popupService.AddPopup(new NamePopup(typeof(FiltersWindow), "newCraftList",
-                                                "New Craft List",
+                                                "새 제작 목록",
                                                 result =>
                                                 {
                                                     if (result.Item1)
@@ -730,10 +730,10 @@ namespace InventoryTools.Ui
                                                 }));
                                         }
 
-                                        if (ImGui.MenuItem("New Craft List (Ephemeral)"))
+                                        if (ImGui.MenuItem("새 임시 제작 목록"))
                                         {
                                             _popupService.AddPopup(new NamePopup(typeof(FiltersWindow), "newCraftList",
-                                                "New Craft List",
+                                                "새 제작 목록",
                                                 result =>
                                                 {
                                                     if (result.Item1)
@@ -761,7 +761,7 @@ namespace InventoryTools.Ui
                                     }
                                 }
 
-                                using (var curatedListMenu = ImRaii.Menu("Add to Curated List"))
+                                using (var curatedListMenu = ImRaii.Menu("사용자 지정 목록에 추가"))
                                 {
                                     if (curatedListMenu)
                                     {
@@ -789,11 +789,11 @@ namespace InventoryTools.Ui
                                             ImGui.Separator();
                                         }
 
-                                        if (ImGui.MenuItem("New Curated List"))
+                                        if (ImGui.MenuItem("새 사용자 지정 목록"))
                                         {
                                             _popupService.AddPopup(new NamePopup(typeof(FiltersWindow),
                                                 "newCuratedList",
-                                                "New Curated List",
+                                                "새 사용자 지정 목록",
                                                 result =>
                                                 {
                                                     if (result.Item1)
@@ -824,23 +824,23 @@ namespace InventoryTools.Ui
                     }
 
 
-                    using (var menu = ImRaii.Menu("View"))
+                    using (var menu = ImRaii.Menu("보기"))
                     {
                         if (menu)
                         {
-                            if (ImGui.MenuItem("Tabs", "",
+                            if (ImGui.MenuItem("탭", "",
                                     _layoutSetting.CurrentValue(_configuration) == WindowLayout.Tabs))
                             {
                                 _layoutSetting.UpdateFilterConfiguration(_configuration, WindowLayout.Tabs);
                             }
 
-                            if (ImGui.MenuItem("Sidebar", "",
+                            if (ImGui.MenuItem("사이드바", "",
                                     _layoutSetting.CurrentValue(_configuration) == WindowLayout.Sidebar))
                             {
                                 _layoutSetting.UpdateFilterConfiguration(_configuration, WindowLayout.Sidebar);
                             }
 
-                            if (ImGui.MenuItem("Single", "",
+                            if (ImGui.MenuItem("단일 목록", "",
                                     _layoutSetting.CurrentValue(_configuration) == WindowLayout.Single))
                             {
                                 _layoutSetting.UpdateFilterConfiguration(_configuration, WindowLayout.Single);
@@ -848,7 +848,7 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    if (ImGui.MenuItem("Export"))
+                    if (ImGui.MenuItem("내보내기"))
                     {
                         if (SelectedConfiguration != null)
                         {
@@ -858,11 +858,11 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Market"))
+                    using (var menu = ImRaii.Menu("장터"))
                     {
                         if (menu)
                         {
-                            if (ImGui.MenuItem("Refresh All Prices"))
+                            if (ImGui.MenuItem("모든 시세 새로 고침"))
                             {
                                 var activeCharacter = _characterMonitor.ActiveCharacter;
                                 if (activeCharacter != null && SelectedConfiguration != null)
@@ -877,15 +877,15 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Lists"))
+                    using (var menu = ImRaii.Menu("목록"))
                     {
                         if (menu)
                         {
-                            using (var addMenu = ImRaii.Menu("Add"))
+                            using (var addMenu = ImRaii.Menu("추가"))
                             {
                                 if (addMenu)
                                 {
-                                    if (ImGui.MenuItem("Search List"))
+                                    if (ImGui.MenuItem("검색 목록"))
                                     {
                                         _popupService.AddPopup(new NamePopup(GetType(), "addSearchList", "", result =>
                                         {
@@ -896,7 +896,7 @@ namespace InventoryTools.Ui
                                         }));
                                     }
 
-                                    if (ImGui.MenuItem("Sort List"))
+                                    if (ImGui.MenuItem("정리 목록"))
                                     {
                                         _popupService.AddPopup(new NamePopup(GetType(), "addSortList", "", result =>
                                         {
@@ -907,7 +907,7 @@ namespace InventoryTools.Ui
                                         }));
                                     }
 
-                                    if (ImGui.MenuItem("Game Item List"))
+                                    if (ImGui.MenuItem("게임 아이템 목록"))
                                     {
                                         _popupService.AddPopup(new NamePopup(GetType(), "addGameItemList", "", result =>
                                         {
@@ -918,7 +918,7 @@ namespace InventoryTools.Ui
                                         }));
                                     }
 
-                                    if (ImGui.MenuItem("Curated List"))
+                                    if (ImGui.MenuItem("사용자 지정 목록"))
                                     {
                                         _popupService.AddPopup(new NamePopup(GetType(), "addCuratedList", "", result =>
                                         {
@@ -929,7 +929,7 @@ namespace InventoryTools.Ui
                                         }));
                                     }
 
-                                    if (ImGui.MenuItem("History List"))
+                                    if (ImGui.MenuItem("기록 목록"))
                                     {
                                         _popupService.AddPopup(new NamePopup(GetType(), "addHistoryList", "", result =>
                                         {
@@ -942,7 +942,7 @@ namespace InventoryTools.Ui
                                 }
                             }
 
-                            using (var addMenu = ImRaii.Menu("Add (Preconfigured)"))
+                            using (var addMenu = ImRaii.Menu("기본 목록 추가"))
                             {
                                 if (addMenu)
                                 {
@@ -950,7 +950,7 @@ namespace InventoryTools.Ui
                                     {
                                         if (defaultFilter.SampleFilterType == SampleFilterType.Default)
                                         {
-                                            if (ImGui.MenuItem(defaultFilter.Name))
+                                            if (ImGui.MenuItem(LocalizedListName(defaultFilter.Name)))
                                             {
                                                 _popupService.AddPopup(new NamePopup(GetType(), "addDefault" + defaultFilter.Name, defaultFilter.SampleDefaultName, result =>
                                                 {
@@ -972,11 +972,11 @@ namespace InventoryTools.Ui
                                 }
                             }
 
-                            using (var addMenu = ImRaii.Menu("Import/Export"))
+                            using (var addMenu = ImRaii.Menu("가져오기 및 내보내기"))
                             {
                                 if (addMenu)
                                 {
-                                    if (ImGui.MenuItem("Export Current List (Share Code)"))
+                                    if (ImGui.MenuItem("현재 목록 공유 코드 내보내기"))
                                     {
                                         if (SelectedConfiguration != null)
                                         {
@@ -986,7 +986,7 @@ namespace InventoryTools.Ui
                                         }
                                     }
 
-                                    if (ImGui.MenuItem("Import List (Share Code)"))
+                                    if (ImGui.MenuItem("공유 코드로 목록 가져오기"))
                                     {
                                         _popupService.AddPopup(new MultiLineTextPopup(GetType(), "addSearchList", "Please enter a valid share code for a list below and then hit ok to import it.", result =>
                                         {
@@ -1079,7 +1079,7 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Windows"))
+                    using (var menu = ImRaii.Menu("창"))
                     {
                         if (menu)
                         {
@@ -1096,7 +1096,7 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Compendium"))
+                    using (var menu = ImRaii.Menu("도감"))
                     {
                         if (menu)
                         {
@@ -1220,7 +1220,7 @@ namespace InventoryTools.Ui
                                 SearchString = "";
                             }
 
-                            ImGuiUtil.HoverTooltip("Clear the current search.");
+                            ImGuiUtil.HoverTooltip("현재 검색을 지웁니다.");
 
                             ImGui.Separator();
                             if (_searchString == "")
@@ -1260,7 +1260,7 @@ namespace InventoryTools.Ui
                             for (var index = 0; index < filterConfigurations.Count; index++)
                             {
                                 var filterConfiguration = filterConfigurations[index];
-                                if (ImGui.Selectable(filterConfiguration.Name + "###fl" + filterConfiguration.Key,
+                                if (ImGui.Selectable(LocalizedListName(filterConfiguration.Name) + "###fl" + filterConfiguration.Key,
                                         index == _selectedFilterTab))
                                 {
                                     _selectedFilterTab = index;
@@ -1293,7 +1293,7 @@ namespace InventoryTools.Ui
 
                             _addFilterMenu.Draw();
 
-                            ImGuiUtil.HoverTooltip("Add a new list.");
+                            ImGuiUtil.HoverTooltip("새 목록을 추가합니다.");
                         }
                     }
                 }
@@ -1318,7 +1318,7 @@ namespace InventoryTools.Ui
                         var imGuiTabItemFlags = _newTab == index && SwitchNewTab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
                         using var id = ImRaii.PushId(index);
 
-                        using (var tabItem = ImRaii.TabItem(filterConfiguration.NameFormatted + "##" + filterConfiguration.Key, imGuiTabItemFlags))
+                        using (var tabItem = ImRaii.TabItem(LocalizedListName(filterConfiguration.NameFormatted) + "###" + filterConfiguration.NameFormatted + "##" + filterConfiguration.Key, imGuiTabItemFlags))
                         {
                             GetFilterMenu(filterConfiguration, WindowLayout.Tabs).Draw();
 
@@ -1356,7 +1356,7 @@ namespace InventoryTools.Ui
 
                 if (_configuration.ShowFilterTab)
                 {
-                    using (var tabItem = ImRaii.TabItem("All Lists"))
+                    using (var tabItem = ImRaii.TabItem("전체 목록###All Lists"))
                     {
                         if (tabItem)
                         {
@@ -1370,7 +1370,7 @@ namespace InventoryTools.Ui
                                     {
                                         var filterConfiguration = filterConfigurations[index];
                                         if (ImGui.Selectable(
-                                                filterConfiguration.Name + "###fl" + filterConfiguration.Key,
+                                                LocalizedListName(filterConfiguration.Name) + "###fl" + filterConfiguration.Key,
                                                 index == _selectedFilterTab))
                                         {
                                             if (_configuration.SwitchFiltersAutomatically &&
@@ -1426,11 +1426,24 @@ namespace InventoryTools.Ui
                 {
                 }
 
-                ImGuiUtil.HoverTooltip("Add a new list");
+                ImGuiUtil.HoverTooltip("새 목록 추가");
 
                 _addFilterMenu.Draw();
             }
         }
+        internal static string LocalizedListName(string name) => name switch
+        {
+            "All" => "전체",
+            "Character" => "캐릭터",
+            "Favourites" => "즐겨찾기",
+            "Free Company" => "자유부대",
+            "Full Item Catalog" => "전체 아이템 도감",
+            "History" => "기록",
+            "Housing" => "하우징",
+            "Retainers" => "집사",
+            _ => name,
+        };
+
         private string? _newName;
         private string _filterSearch = "";
         private void DrawSettingsPanel(FilterConfiguration filterConfiguration)
@@ -1441,11 +1454,11 @@ namespace InventoryTools.Ui
                 {
                     var filterName = _newName ?? filterConfiguration.Name;
                     var labelName = "##" + filterConfiguration.Key;
-                    if (ImGui.CollapsingHeader("General",
+                    if (ImGui.CollapsingHeader("일반",
                             ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
                     {
                         ImGui.SetNextItemWidth(100);
-                        ImGui.LabelText(labelName + "FilterNameLabel", "Name: ");
+                        ImGui.LabelText(labelName + "FilterNameLabel", "이름: ");
                         ImGui.SameLine();
                         ImGui.InputText(labelName + "FilterName", ref filterName, 100);
                         if (filterName != _newName && filterName != filterConfiguration.Name)
@@ -1456,7 +1469,7 @@ namespace InventoryTools.Ui
                         if (_newName != null)
                         {
                             ImGui.SameLine();
-                            if (ImGui.Button("Save"))
+                            if (ImGui.Button("저장"))
                             {
                                 filterConfiguration.Name = _newName;
                                 Invalidate();
@@ -1465,7 +1478,7 @@ namespace InventoryTools.Ui
                         }
 
                         ImGui.NewLine();
-                        if (ImGui.Button("Export Configuration to Clipboard"))
+                        if (ImGui.Button("설정 클립보드에 복사"))
                         {
                             var base64 = _importExportService.ToBase64(filterConfiguration);
                             _clipboardService.CopyToClipboard(base64);
@@ -1474,7 +1487,7 @@ namespace InventoryTools.Ui
 
                         var filterType = filterConfiguration.FormattedFilterType;
                         ImGui.SetNextItemWidth(100);
-                        ImGui.LabelText(labelName + "FilterTypeLabel", "List Type: ");
+                        ImGui.LabelText(labelName + "FilterTypeLabel", "목록 유형: ");
                         ImGui.SameLine();
                         ImGui.TextDisabled(filterType);
 
@@ -1482,7 +1495,7 @@ namespace InventoryTools.Ui
 
                     var filterSearch = _filterSearch;
                     ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 5);
-                    if (ImGui.InputTextWithHint("##SearchFilter", "Search...", ref filterSearch, 100))
+                    if (ImGui.InputTextWithHint("##SearchFilter", "검색…", ref filterSearch, 100))
                     {
                         _filterSearch = filterSearch;
                     }
@@ -1618,7 +1631,7 @@ namespace InventoryTools.Ui
 
                             if (!hasResults)
                             {
-                                using (var tabItem = ImRaii.TabItem("No results found"))
+                                using (var tabItem = ImRaii.TabItem("검색 결과가 없습니다"))
                                 {
                                     if (tabItem.Success)
                                     {
@@ -1636,7 +1649,7 @@ namespace InventoryTools.Ui
                 if (bottomBarChild.Success)
                 {
                     ImGuiService.VerticalCenter(
-                        "You are currently editing the list's configuration. Press the tick on the right hand side to save configuration.");
+                        "목록 설정을 편집 중입니다. 오른쪽의 확인 버튼을 눌러 저장하세요.");
 
                     ImGui.SameLine();
                     float width = ImGui.GetWindowSize().X;
@@ -1648,7 +1661,7 @@ namespace InventoryTools.Ui
                         _settingsActive = false;
                     }
 
-                    ImGuiUtil.HoverTooltip("Return to the filter.");
+                    ImGuiUtil.HoverTooltip("목록으로 돌아갑니다.");
                 }
             }
         }
@@ -1666,7 +1679,7 @@ namespace InventoryTools.Ui
                 {
                     var highlightItems = itemTable.HighlightItems;
                     ImGuiService.CenterElement(20 * ImGui.GetIO().FontGlobalScale);
-                    ImGui.Checkbox("Highlight?" + "###" + itemTable.Key + "VisibilityCheckbox",
+                    ImGui.Checkbox("강조 표시" + "###" + itemTable.Key + "VisibilityCheckbox",
                         ref highlightItems);
                     if (highlightItems != itemTable.HighlightItems)
                     {
@@ -1683,12 +1696,12 @@ namespace InventoryTools.Ui
                     if (highlightMode == HighlightWhen.WhenSearching)
                     {
                         ImGuiUtil.HoverTooltip(
-                            "When checked, any items matching the filter will be highlighted once you search in any of the columns.");
+                            "열에서 검색하면 필터 조건과 일치하는 아이템을 강조 표시합니다.");
                     }
                     else
                     {
                         ImGuiUtil.HoverTooltip(
-                            "When checked, any items matching the filter will be highlighted.");
+                            "필터 조건에 맞는 아이템을 강조 표시합니다.");
                     }
 
 
@@ -1700,7 +1713,7 @@ namespace InventoryTools.Ui
                         itemTable.ClearFilters();
                     }
 
-                    ImGuiUtil.HoverTooltip("Clear the current search.");
+                    ImGuiUtil.HoverTooltip("현재 검색을 지웁니다.");
 
                     ImGui.SameLine();
                     float width = ImGui.GetWindowSize().X;
@@ -1715,7 +1728,7 @@ namespace InventoryTools.Ui
                             _addItemBarOpen = !_addItemBarOpen;
                         }
 
-                        ImGuiUtil.HoverTooltip("Toggles the add item side bar.");
+                        ImGuiUtil.HoverTooltip("아이템 추가 사이드바를 열거나 닫습니다.");
                     }
 
                     ImGui.SameLine();
@@ -1725,7 +1738,7 @@ namespace InventoryTools.Ui
                         _settingsActive = !_settingsActive;
                     }
 
-                    ImGuiUtil.HoverTooltip("Edit the list's configuration.");
+                    ImGuiUtil.HoverTooltip("목록 설정을 편집합니다.");
                 }
             }
             using (var contentChild = ImRaii.Child("Content", new Vector2(0, -40) * ImGui.GetIO().FontGlobalScale, true,
@@ -1766,7 +1779,7 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    ImGuiUtil.HoverTooltip("Refresh Market Prices");
+                    ImGuiUtil.HoverTooltip("장터 시세 새로 고침");
                     ImGui.SameLine();
 
                     if (filterConfiguration.FilterType == FilterType.CraftFilter &&

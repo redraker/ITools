@@ -24,7 +24,7 @@ public class TooltipDisplayCofferLootSetting : BooleanSetting
     public override string WizardName { get; } = "Coffer Loot Info";
 
     public override string HelpText { get; set; } =
-        "When hovering a coffer, card pack, or loot container, show how many of its possible loot items you already own.";
+        "상자나 카드 팩에 들어 있을 수 있는 아이템 중 이미 보유한 개수를 표시합니다.";
     
     public override string Version => "1.12.0.0";
 

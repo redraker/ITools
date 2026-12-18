@@ -21,7 +21,7 @@ public class TooltipFooterLinesSetting : IntegerSetting
     public override string Name { get; set; } = "Footer New Lines";
 
     public override string HelpText { get; set; } =
-        "How many new lines should be added below any tooltip modifications made by this plugin?";
+        "툴팁 추가 정보 아래에 넣을 빈 줄 수입니다.";
     
     public override string Version => "1.7.0.0";
 

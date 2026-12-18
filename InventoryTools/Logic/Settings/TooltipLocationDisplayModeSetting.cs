@@ -25,7 +25,7 @@ public class TooltipLocationDisplayModeSetting : ChoiceSetting<TooltipLocationDi
     public override string WizardName { get; } = "Display Mode";
 
     public override string HelpText { get; set; } =
-        "How the locations of items should be presented in the tooltip. This requires 'Add Item Locations?' to be on.";
+        "보유 위치 표기 형식을 선택합니다. 보유 위치 표시를 켜야 적용됩니다.";
     
     public override Dictionary<TooltipLocationDisplayMode, string> Choices
     {
@@ -33,9 +33,9 @@ public class TooltipLocationDisplayModeSetting : ChoiceSetting<TooltipLocationDi
         {
             return new Dictionary<TooltipLocationDisplayMode, string>()
             {
-                { TooltipLocationDisplayMode.CharacterQuantityQuality, "Character/Retainer - Quantity - Quality" },
-                { TooltipLocationDisplayMode.CharacterBagSlotQuality, "Character/Retainer - Bag - Slot - Quality" },
-                { TooltipLocationDisplayMode.CharacterBagSlotQuantity, "Character/Retainer - Bag - Slot - Quantity" },
+                { TooltipLocationDisplayMode.CharacterQuantityQuality, "캐릭터·집사 - 수량 - 품질" },
+                { TooltipLocationDisplayMode.CharacterBagSlotQuality, "캐릭터·집사 - 가방 - 칸 - 품질" },
+                { TooltipLocationDisplayMode.CharacterBagSlotQuantity, "캐릭터·집사 - 가방 - 칸 - 수량" },
                 {
                     TooltipLocationDisplayMode.CharacterCategoryQuantityQuality,
                     "Character/Retainer - Category - Quantity - Quality"

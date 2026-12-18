@@ -19,7 +19,7 @@ public class MarketBoardUseHomeWorldSetting : BooleanSetting
 
     public override string Key { get; set; } = "MarketBoardUseHomeWorld";
     public override string Name { get; set; } = "Price Home World?";
-    public override string HelpText { get; set; } = "Should your character's home world be automatically priced?";
+    public override string HelpText { get; set; } = "캐릭터의 소속 월드 시세를 자동으로 조회합니다.";
     public override string Version { get; } = "1.7.0.0";
 
     public MarketBoardUseHomeWorldSetting(ILogger<MarketBoardUseHomeWorldSetting> logger, ImGuiService imGuiService) : base(logger, imGuiService)

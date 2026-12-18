@@ -24,7 +24,7 @@ namespace InventoryTools.Logic.Settings
         public override string WizardName { get; } = "Add Item Locations";
 
         public override string HelpText { get; set; } =
-            "When hovering an item, should the tooltip show the locations of any copies of the item you currently own?";
+            "이미 보유한 아이템이 어디에 있는지 표시합니다.";
         
         public override string Version => "1.7.0.0";
 

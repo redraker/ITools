@@ -30,7 +30,7 @@ namespace InventoryTools.Logic.Settings
         public override string WizardName { get; } = "Auto save inventories?";
 
         public override string HelpText { get; set; } =
-            "Should the inventories/configuration be automatically saved on a defined interval? While the plugin does save when the game is closed and when configurations are altered, it is not saved in cases of crashing so this attempts to alleviate this.";
+            "정해진 간격으로 소지품 기록과 설정을 저장합니다. 게임이 비정상 종료될 때 저장되지 않은 기록을 줄일 수 있습니다.";
         
         public override string Version => "1.7.0.0";
     }

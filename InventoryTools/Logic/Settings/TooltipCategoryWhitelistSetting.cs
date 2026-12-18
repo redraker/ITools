@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
@@ -30,7 +30,7 @@ public class TooltipCategoryWhitelistSetting : MultipleChoiceSetting<uint>
 
     public override string Key { get; set; } = "TooltipWhitelistCategories";
     public override string Name { get; set; } = "Tooltip Category Whitelist";
-    public override string HelpText { get; set; } = "When adding information to tooltips, should we limit the items affected to these categories? If 'Tooltip Category Blacklist` is checked, this functionality will be reversed.";
+    public override string HelpText { get; set; } = "툴팁 정보를 추가할 아이템 분류를 선택합니다. 위 목록에서 제외하도록 설정하면 반대로 동작합니다.";
     
     public override Dictionary<uint, string> GetChoices(InventoryToolsConfiguration configuration)
     {

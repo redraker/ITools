@@ -17,6 +17,8 @@ using InventoryTools.Logic.Settings;
 using OtterGui.Extensions;
 using OtterGui.Raii;
 
+using InventoryTools.Tooltips;
+
 namespace InventoryTools.Services;
 
 public class ImGuiTooltipService
@@ -279,7 +281,7 @@ public class ImGuiTooltipService
                                 typeIcon = "\uE03d";
                             }
 
-                            locations.Add($"{name} - {_itemLocalizer.FormattedBagLocation(oItem)} " + typeIcon);
+                            locations.Add($"{name} - {KoreanTooltipText.Storage(_itemLocalizer.FormattedBagLocation(oItem))} " + typeIcon);
                         }
                         if (ownedItems.Count > _configuration.TooltipLocationLimit)
                         {
@@ -305,7 +307,7 @@ public class ImGuiTooltipService
                                     name += " (" + owner + ")";
                             }
 
-                            locations.Add($"{name} - {_itemLocalizer.FormattedBagLocation(oItem)} - {+ oItem.Quantity} ");
+                            locations.Add($"{name} - {KoreanTooltipText.Storage(_itemLocalizer.FormattedBagLocation(oItem))} - {+ oItem.Quantity} ");
                         }
                         if (ownedItems.Count > _configuration.TooltipLocationLimit)
                         {
@@ -342,7 +344,7 @@ public class ImGuiTooltipService
                                 typeIcon = "\uE03d";
                             }
 
-                            locations.Add($"{name} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon);
+                            locations.Add($"{name} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon);
                         }
                         if (groupedItems.Count > _configuration.TooltipLocationLimit)
                         {
@@ -389,8 +391,8 @@ public class ImGuiTooltipService
                             }
 
                             var locationLine = string.IsNullOrEmpty(worldName)
-                                ? $"{name} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon
-                                : $"{name} - {worldName} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon;
+                                ? $"{name} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon
+                                : $"{name} - {worldName} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon;
                             locations.Add(locationLine);
                         }
                         if (groupedItems.Count > _configuration.TooltipLocationLimit)
@@ -439,8 +441,8 @@ public class ImGuiTooltipService
                     if (storageCount > 0)
                     {
                         ImGui.Separator();
-                        ImGui.TextUnformatted($"Owned: {storageCount}");
-                        ImGui.TextUnformatted($"Locations:");
+                        ImGui.TextUnformatted($"보유 수량: {storageCount}");
+                        ImGui.TextUnformatted($"보관 위치:");
                         using (Dalamud.Interface.Utility.Raii.ImRaii.PushIndent())
                         {
                             for (var index = 0; index < locations.Count; index++)

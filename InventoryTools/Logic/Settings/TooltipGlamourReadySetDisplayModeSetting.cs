@@ -25,12 +25,12 @@ public class TooltipGlamourReadySetDisplayModeSetting : ChoiceSetting<GlamourRea
     public override string WizardName { get; } = "Display Mode";
 
     public override string HelpText { get; set; } =
-        "How the Glamour Ready Set information should be displayed in the tooltip. Detailed lists each piece with its ownership status; Compact shows a summary count.";
+        "자세히 표시하면 각 부위의 보유 상태가 나오고, 간단히 표시하면 수량만 나옵니다.";
     
     public override Dictionary<GlamourReadySetDisplayMode, string> Choices => new()
     {
-        { GlamourReadySetDisplayMode.Detailed, "Detailed (list all pieces)" },
-        { GlamourReadySetDisplayMode.Compact, "Compact (count summary)" },
+        { GlamourReadySetDisplayMode.Detailed, "자세히(모든 부위 표시)" },
+        { GlamourReadySetDisplayMode.Compact, "간단히(수량 요약)" },
     };
 
     public override string Version => "1.12.0.0";

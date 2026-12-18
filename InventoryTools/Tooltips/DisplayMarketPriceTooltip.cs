@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using AllaganLib.GameSheets.Sheets;
 using CriticalCommonLib.Enums;
@@ -89,21 +90,21 @@ public class DisplayMarketPriceTooltip : BaseTooltip
                             var marketData = _marketCache.GetPricing((uint)hoverItemId, activeCharacter.WorldId, false);
                             if (marketData != null)
                             {
-                                textLines.Add("Market Board Data:\n");
+                                textLines.Add("장터 시세:\n");
                                 if (Configuration.TooltipDisplayMarketAveragePrice)
                                 {
                                     textLines.Add(
-                                        $"{indentation}Average Price: {Math.Round(marketData.AveragePriceNq, 0)}\n");
+                                        $"{indentation}평균가: {Math.Round(marketData.AveragePriceNq, 0).ToString("N0", CultureInfo.InvariantCulture)}\n");
                                     textLines.Add(
-                                        $"{indentation}Average Price (HQ): {Math.Round(marketData.AveragePriceHq, 0)}\n");
+                                        $"{indentation}평균가 (고품질): {Math.Round(marketData.AveragePriceHq, 0).ToString("N0", CultureInfo.InvariantCulture)}\n");
                                 }
 
                                 if (Configuration.TooltipDisplayMarketLowestPrice)
                                 {
                                     textLines.Add(
-                                        $"{indentation}Minimum Price: {Math.Round(marketData.MinPriceNq, 0)}\n");
+                                        $"{indentation}최저가: {Math.Round(marketData.MinPriceNq, 0).ToString("N0", CultureInfo.InvariantCulture)}\n");
                                     textLines.Add(
-                                        $"{indentation}Minimum Price (HQ): {Math.Round(marketData.MinPriceHq, 0)}\n");
+                                        $"{indentation}최저가 (고품질): {Math.Round(marketData.MinPriceHq, 0).ToString("N0", CultureInfo.InvariantCulture)}\n");
                                 }
                             }
                         }

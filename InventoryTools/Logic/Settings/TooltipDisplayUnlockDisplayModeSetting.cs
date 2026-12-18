@@ -16,8 +16,8 @@ public class TooltipDisplayUnlockDisplayModeSetting : GenericEnumChoiceSetting<T
 {
     public TooltipDisplayUnlockDisplayModeSetting(ILogger<TooltipDisplayUnlockDisplayModeSetting> logger, ImGuiService imGuiService) : base("TooltipDisplayUnlockDisplayMode", "Add Item Unlock Status (Display Mode)", "How should the item unlock status tooltip be displayed?", TooltipDisplayUnlockDisplayMode.CharacterPerLine, new Dictionary<TooltipDisplayUnlockDisplayMode, string>()
     {
-        { TooltipDisplayUnlockDisplayMode.CharacterPerLine , "Character Per Line" },
-        { TooltipDisplayUnlockDisplayMode.GroupedByUnlockStatus , "Grouped By Unlock Status" },
+        { TooltipDisplayUnlockDisplayMode.CharacterPerLine , "캐릭터당 한 줄" },
+        { TooltipDisplayUnlockDisplayMode.GroupedByUnlockStatus , "해금 상태별로 묶기" },
     }, "1.11.1.1", logger, imGuiService)
     {
     }

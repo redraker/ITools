@@ -21,7 +21,7 @@ public class TooltipDisplayHeaderSetting : BooleanSetting
     public override string Name { get; set; } = "Add Plugin Name";
 
     public override string HelpText { get; set; } =
-        "Should [Allagan Tools] be displayed in the tooltip above any tooltip modifications?";
+        "추가된 툴팁 내용 위에 Allagan Tools 이름을 표시합니다.";
     
     public override string Version => "1.7.0.0";
 

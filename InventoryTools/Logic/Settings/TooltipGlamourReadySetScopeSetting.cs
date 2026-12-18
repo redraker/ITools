@@ -75,7 +75,7 @@ public class TooltipGlamourReadySetScopeSetting : Setting<List<InventorySearchSc
 
     public override string Key { get; set; } = "TooltipGlamourReadySetScope";
     public override string Name { get; set; } = "Outfit Glamour (Search Locations)";
-    public override string HelpText { get; set; } = "Which inventories should be searched when determining which outfit glamour set items you already own?";
+    public override string HelpText { get; set; } = "의상 세트 구성품의 보유 여부를 확인할 보관 위치를 선택합니다.";
     
     public override string Version => "15.0.5";
 }

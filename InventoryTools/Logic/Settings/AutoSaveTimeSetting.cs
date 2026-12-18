@@ -32,12 +32,12 @@ namespace InventoryTools.Logic.Settings
             var currentX = ImGui.GetCursorPosX();
             currentX += ImGui.GetFontSize() + ImGui.GetStyle().FramePadding.X * 3.0f + ImGui.GetStyle().ItemInnerSpacing.X;
             ImGui.SetCursorPosX(currentX);
-            ImGui.LabelText("##NextAutoSave","Next Autosave: " + (_pluginLogic.NextSaveTime?.ToString() ?? "N/A"));
+            ImGui.LabelText("##NextAutoSave","다음 자동 저장: " + (_pluginLogic.NextSaveTime?.ToString() ?? "예정 없음"));
         }
 
         public override string Key { get; set; } = "AutoSaveMinutes";
-        public override string Name { get; set; } = "Auto save every";
-        public override string HelpText { get; set; } = "How many minutes should there be between each auto save?";
+        public override string Name { get; set; } = "자동 저장 간격(분)";
+        public override string HelpText { get; set; } = "자동 저장 사이의 간격을 분 단위로 설정합니다.";
         public override string Version => "1.7.0.0";
     }
 }

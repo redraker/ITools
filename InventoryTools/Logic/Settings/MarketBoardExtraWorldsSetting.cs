@@ -30,7 +30,7 @@ public class MarketBoardExtraWorldsSetting : MultipleChoiceSetting<uint>
 
     public override string Key { get; set; } = "MarketBoardExtraWorlds";
     public override string Name { get; set; } = "Price Worlds";
-    public override string HelpText { get; set; } = "A list of extra worlds we should automatically price";
+    public override string HelpText { get; set; } = "자동 시세 조회에 포함할 추가 월드입니다.";
     public override string Version { get; } = "1.7.0.0";
     private Dictionary<uint, string>? _worldNames;
     public override Dictionary<uint, string> GetChoices(InventoryToolsConfiguration configuration)

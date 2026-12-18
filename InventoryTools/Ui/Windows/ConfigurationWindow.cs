@@ -105,18 +105,18 @@ namespace InventoryTools.Ui
 
         public override void Initialize()
         {
-            WindowName = "Configuration";
+            WindowName = "설정###Configuration";
             Key = "configuration";
             #if DEBUG
             _settingCoverageService.Report();
             #endif
             _configPages = new List<IConfigPage>();
-            _configPages.Add(new SeparatorPageItem("Settings"));
+            _configPages.Add(new SeparatorPageItem("설정"));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<GeneralLayout>()));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<WindowsAndListsLayout>()));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<HighlightingLayout>()));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<ItemIconsLayout>()));
-            _configPages.Add(new SeparatorPageItem("Modules", true));
+            _configPages.Add(new SeparatorPageItem("모듈", true));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<MarketBoardLayout>()));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<TooltipsLayout>()));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<ContextMenuLayout>()));
@@ -126,7 +126,7 @@ namespace InventoryTools.Ui
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<HistoryLayout>()));
             _configPages.Add(new SeparatorPageItem(null, true));
             _configPages.Add(_layoutPageFactory.Invoke(_context.Resolve<TroubleshootingLayout>()));
-            _configPages.Add(new SeparatorPageItem("Data", true));
+            _configPages.Add(new SeparatorPageItem("데이터", true));
             _configPages.Add(_configPageFactory.Invoke(typeof(ListsPage)));
             _configPages.Add(_configPageFactory.Invoke(typeof(CharacterRetainerPage)));
 
@@ -185,7 +185,7 @@ namespace InventoryTools.Ui
                     new PopupMenu.PopupMenuItemSelectable("Submarines Window", "submarines", OpenSubmarinesWindow,"Open the submarines window."),
                     new PopupMenu.PopupMenuItemSelectable("Retainer Ventures Window", "ventures", OpenRetainerVenturesWindow,"Open the retainer ventures window."),
                     new PopupMenu.PopupMenuItemSeparator(),
-                    new PopupMenu.PopupMenuItemSelectable("Help", "help", OpenHelpWindow,"Open the help window."),
+                    new PopupMenu.PopupMenuItemSelectable("도움말", "help", OpenHelpWindow,"Open the help window."),
                 });
 
             _wizardMenu = new PopupMenu("wizardMenu", PopupMenu.PopupMenuButtons.All,
@@ -491,7 +491,7 @@ namespace InventoryTools.Ui
         public override Vector2? MaxSize { get; } = new(2000, 2000);
         public override Vector2? MinSize { get; } = new(200, 200);
         public override string GenericKey => "configuration";
-        public override string GenericName => "Configuration";
+        public override string GenericName => "설정";
         public override bool DestroyOnClose => true;
         private List<IConfigPage> _configPages = null!;
         public Dictionary<string, IConfigPage> _filterPages = new Dictionary<string,IConfigPage>();
@@ -508,26 +508,26 @@ namespace InventoryTools.Ui
             {
                 if (menuBar)
                 {
-                    using (var menu = ImRaii.Menu("File"))
+                    using (var menu = ImRaii.Menu("파일"))
                     {
                         if (menu)
                         {
-                            if (ImGui.MenuItem("Report a Issue"))
+                            if (ImGui.MenuItem("문제 신고"))
                             {
                                 "https://github.com/Critical-Impact/AllaganMarket".OpenBrowser();
                             }
 
-                            if (ImGui.MenuItem("Changelog"))
+                            if (ImGui.MenuItem("변경 내역"))
                             {
                                 MediatorService.Publish(new OpenGenericWindowMessage(typeof(ChangelogWindow)));
                             }
 
-                            if (ImGui.MenuItem("Help"))
+                            if (ImGui.MenuItem("도움말"))
                             {
                                 MediatorService.Publish(new OpenGenericWindowMessage(typeof(HelpWindow)));
                             }
 
-                            if (ImGui.MenuItem("Enable Verbose Logging", "",
+                            if (ImGui.MenuItem("상세 로그 사용", "",
                                     this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose))
                             {
                                 if (this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose)
@@ -540,7 +540,7 @@ namespace InventoryTools.Ui
                                 }
                             }
 
-                            if (ImGui.MenuItem("Generate Support Dump"))
+                            if (ImGui.MenuItem("지원용 진단 정보 생성"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(SupportDumpWindow)));
                             }
@@ -550,27 +550,27 @@ namespace InventoryTools.Ui
                                 "https://ko-fi.com/critical_impact".OpenBrowser();
                             }
 
-                            if (ImGui.MenuItem("Close"))
+                            if (ImGui.MenuItem("닫기"))
                             {
                                 this.IsOpen = false;
                             }
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Wizard"))
+                    using (var menu = ImRaii.Menu("설정 마법사"))
                     {
                         if (menu)
                         {
                             var hasNewFeatures = this._configurationWizardService.HasNewFeatures;
                             using var disabled = ImRaii.Disabled(!hasNewFeatures);
-                            if (ImGui.MenuItem("Configure New Features"))
+                            if (ImGui.MenuItem("새 기능 설정"))
                             {
                                 MediatorService.Publish(new OpenGenericWindowMessage(typeof(ConfigurationWizard)));
                             }
 
                             disabled.Dispose();
 
-                            if (ImGui.MenuItem("Reconfigure All Features"))
+                            if (ImGui.MenuItem("모든 기능 다시 설정"))
                             {
                                 this._configurationWizardService.ClearFeaturesSeen();
                                 MediatorService.Publish(new OpenGenericWindowMessage(typeof(ConfigurationWizard)));
@@ -578,7 +578,7 @@ namespace InventoryTools.Ui
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("Windows"))
+                    using (var menu = ImRaii.Menu("창"))
                     {
                         if (menu)
                         {
@@ -608,7 +608,7 @@ namespace InventoryTools.Ui
         private void DrawSearchBar()
         {
             ImGui.SetNextItemWidth(-60 * ImGui.GetIO().FontGlobalScale);
-            ImGui.InputTextWithHint("##configSearch", "Search settings...", ref _searchQuery, 100);
+            ImGui.InputTextWithHint("##configSearch", "설정 검색…", ref _searchQuery, 100);
 
             if (!string.IsNullOrWhiteSpace(_searchQuery))
             {
@@ -733,12 +733,12 @@ namespace InventoryTools.Ui
                     }
 
                     ImGui.NewLine();
-                    ImGui.TextUnformatted("Item Lists");
+                    ImGui.TextUnformatted("아이템 목록");
                     ImGui.Separator();
 
                     foreach (var item in _filterPages)
                     {
-                        using (var subNode = ImRaii.TreeNode(item.Value.Name,
+                        using (var subNode = ImRaii.TreeNode(FiltersWindow.LocalizedListName(item.Value.Name) + "###" + item.Value.Name,
                                    ConfigSelectedConfigurationPageKey == item.Value.Key
                                        ? ImGuiTreeNodeFlags.Selected |
                                          ImGuiTreeNodeFlags.Leaf

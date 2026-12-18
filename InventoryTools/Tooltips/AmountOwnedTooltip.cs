@@ -143,7 +143,7 @@ public class AmountOwnedTooltip : BaseTooltip
                         typeIcon = "\uE03d";
                     }
 
-                    locations.Add($"{name} - {_itemLocalizer.FormattedBagLocation(oItem)} " + typeIcon);
+                    locations.Add($"{name} - {KoreanTooltipText.Storage(_itemLocalizer.FormattedBagLocation(oItem))} " + typeIcon);
                 }
                 if (ownedItems.Count > Configuration.TooltipLocationLimit)
                 {
@@ -169,7 +169,7 @@ public class AmountOwnedTooltip : BaseTooltip
                             name += " (" + owner + ")";
                     }
 
-                    locations.Add($"{name} - {_itemLocalizer.FormattedBagLocation(oItem)} - {+ oItem.Quantity} ");
+                    locations.Add($"{name} - {KoreanTooltipText.Storage(_itemLocalizer.FormattedBagLocation(oItem))} - {+ oItem.Quantity} ");
                 }
                 if (ownedItems.Count > Configuration.TooltipLocationLimit)
                 {
@@ -206,7 +206,7 @@ public class AmountOwnedTooltip : BaseTooltip
                         typeIcon = "\uE03d";
                     }
 
-                    locations.Add($"{name} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon);
+                    locations.Add($"{name} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon);
                 }
                 if (groupedItems.Count > Configuration.TooltipLocationLimit)
                 {
@@ -253,8 +253,8 @@ public class AmountOwnedTooltip : BaseTooltip
                     }
 
                     var locationLine = string.IsNullOrEmpty(worldName)
-                        ? $"{name} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon
-                        : $"{name} - {worldName} - {oGroup.Key.SortedCategory.FormattedName()} - " + quantity + " " + typeIcon;
+                        ? $"{name} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon
+                        : $"{name} - {worldName} - {KoreanTooltipText.Storage(oGroup.Key.SortedCategory.FormattedName())} - " + quantity + " " + typeIcon;
                     locations.Add(locationLine);
                 }
                 if (groupedItems.Count > Configuration.TooltipLocationLimit)
@@ -302,8 +302,8 @@ public class AmountOwnedTooltip : BaseTooltip
 
             if (storageCount > 0)
             {
-                textLines.Add($"Owned: {storageCount}\n");
-                textLines.Add($"Locations:\n");
+                textLines.Add($"보유 수량: {storageCount}\n");
+                textLines.Add($"보관 위치:\n");
                 for (var index = 0; index < locations.Count; index++)
                 {
                     var location = locations[index];

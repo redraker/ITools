@@ -21,7 +21,7 @@ public class TooltipHeaderLinesSetting : IntegerSetting
     public override string Name { get; set; } = "Header New Lines";
 
     public override string HelpText { get; set; } =
-        "How many new lines should be added above any tooltip modifications made by this plugin?";
+        "툴팁 추가 정보 위에 넣을 빈 줄 수입니다.";
     
     public override string Version => "1.7.0.0";
 

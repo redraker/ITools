@@ -22,9 +22,9 @@ public class ImGuiTooltipModeSetting : GenericEnumChoiceSetting<ImGuiTooltipMode
         ImGuiTooltipMode.Icons,
         new Dictionary<ImGuiTooltipMode, string>()
         {
-            {ImGuiTooltipMode.Never, "Never"},
-            {ImGuiTooltipMode.Icons, "Icons"},
-            {ImGuiTooltipMode.Everywhere, "Everywhere"},
+            {ImGuiTooltipMode.Never, "표시 안 함"},
+            {ImGuiTooltipMode.Icons, "아이콘에서만"},
+            {ImGuiTooltipMode.Everywhere, "모든 곳에서"},
         },
         "1.11.0.8",
         logger,

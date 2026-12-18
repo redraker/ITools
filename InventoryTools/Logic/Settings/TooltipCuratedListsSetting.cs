@@ -34,7 +34,7 @@ public class TooltipCuratedListsSetting : MultipleListChoiceSetting
     public override string Name { get; set; } = "Curated Lists to Check";
 
     public override string HelpText { get; set; } =
-        "Which curated lists should be checked? If no lists are picked, every curated list is checked.";
+        "확인할 사용자 지정 목록입니다. 비워 두면 모든 사용자 지정 목록을 확인합니다.";
 
     public override string Version => "15.0.12";
 }

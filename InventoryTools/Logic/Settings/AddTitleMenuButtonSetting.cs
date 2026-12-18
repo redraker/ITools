@@ -25,7 +25,7 @@ public class AddTitleMenuButtonSetting : BooleanSetting
     public override string Name { get; set; } = "Add Title Menu Button?";
 
     public override string HelpText { get; set; } =
-        "Adds a button to the title menu along side the dalamud menu items allowing you to open Allagan Tools while not logged in.";
+        "타이틀 화면에 버튼을 추가해 로그인 전에 Allagan Tools를 열 수 있습니다.";
     
     public override string Version => "1.7.0.0"; 
 }

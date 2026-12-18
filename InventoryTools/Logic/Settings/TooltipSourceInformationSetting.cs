@@ -33,7 +33,7 @@ public enum TooltipSourceModifier
 
 public class TooltipSourceInformationEnabledSetting : GenericBooleanSetting
 {
-    public TooltipSourceInformationEnabledSetting(ILogger<TooltipSourceInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationEnabled", "Source Information Enabled", "Should source information be shown in the tooltip? For example that an item can be sourced via crafting, shops, monsters etc", true, "1.11.0.11", logger, imGuiService)
+    public TooltipSourceInformationEnabledSetting(ILogger<TooltipSourceInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationEnabled", "획득 경로 표시", "Should source information be shown in the tooltip? For example that an item can be sourced via crafting, shops, monsters etc", true, "1.11.0.11", logger, imGuiService)
     {
     }
 
@@ -42,9 +42,9 @@ public class TooltipSourceInformationEnabledSetting : GenericBooleanSetting
 
 public class TooltipSourceInformationModifierSetting : GenericEnumChoiceSetting<TooltipSourceModifier>
 {
-    public TooltipSourceInformationModifierSetting(ILogger<TooltipSourceInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationModifier", "Source Information Modifier Key", "Should the tooltip only be shown if a modifier key is pressed?", TooltipSourceModifier.Always, new()
+    public TooltipSourceInformationModifierSetting(ILogger<TooltipSourceInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationModifier", "획득 경로 표시 키", "지정한 키를 누를 때만 정보를 표시할지 설정합니다.", TooltipSourceModifier.Always, new()
     {
-        {TooltipSourceModifier.Always, "Always"},
+        {TooltipSourceModifier.Always, "항상 표시"},
         {TooltipSourceModifier.Control, "Control"},
         {TooltipSourceModifier.Shift, "Shift"},
     }, "1.11.0.11", logger, imGuiService)
@@ -64,9 +64,9 @@ public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, 
         _itemInfoRenderers = itemInfoRenderers.Where(c => c.RendererType == RendererType.Source).ToDictionary(c => c.Type, c => c);
         _choices = new Dictionary<SourceIconGrouping, string>()
         {
-            {SourceIconGrouping.Default, "Default"},
-            {SourceIconGrouping.Grouped, "Grouped"},
-            {SourceIconGrouping.Ungrouped, "Ungrouped"}
+            {SourceIconGrouping.Default, "기본값"},
+            {SourceIconGrouping.Grouped, "묶어서 표시"},
+            {SourceIconGrouping.Ungrouped, "개별 표시"}
         };
     }
 
@@ -271,10 +271,10 @@ public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, 
     }
 
     public override string Key { get; set; } = "TooltipSourceInformation";
-    public override string Name { get; set; } = "Source Information Configuration";
+    public override string Name { get; set; } = "획득 경로 상세 설정";
 
     public override string HelpText { get; set; } =
-        "If the source information tooltip is enabled, how should the various sources be ordered/displayed/etc?";
+        "획득 경로 유형의 표시 방식과 순서를 설정합니다.";
 
     public override string Version { get; } = "1.11.0.11";
 }

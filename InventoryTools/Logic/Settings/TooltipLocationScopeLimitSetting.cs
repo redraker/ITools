@@ -68,7 +68,7 @@ public class TooltipLocationScopeLimitSetting : Setting<List<InventorySearchScop
 
     public override string Key { get; set; } = "TooltipLocationScopeLimit";
     public override string Name { get; set; } = "Add Item Locations (Search Locations)";
-    public override string HelpText { get; set; } = "When showing the locations of the items you own in the tooltip, which inventories should be included in the search?";
+    public override string HelpText { get; set; } = "아이템 보유 위치를 표시할 때 검색할 보관 위치를 선택합니다.";
     
     public override string Version => "1.7.0.11";
 }

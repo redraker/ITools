@@ -21,9 +21,9 @@ public class UseIconGroupingSetting : Setting<Dictionary<Type, bool>?>
         _sourceRenderers = itemInfoRenderers.Where(c => c.RendererType == RendererType.Use).ToDictionary(c => c.ItemSourceType, c => c);
         _choices = new Dictionary<SourceIconGrouping, string>()
         {
-            {SourceIconGrouping.Default, "Default"},
-            {SourceIconGrouping.Grouped, "Grouped"},
-            {SourceIconGrouping.Ungrouped, "Ungrouped"}
+            {SourceIconGrouping.Default, "기본값"},
+            {SourceIconGrouping.Grouped, "묶어서 표시"},
+            {SourceIconGrouping.Ungrouped, "개별 표시"}
         };
     }
 
@@ -123,7 +123,7 @@ public class UseIconGroupingSetting : Setting<Dictionary<Type, bool>?>
     }
 
     public override string Key { get; set; } = "UseIconGrouping";
-    public override string Name { get; set; } = "Use Acquisition Icon Grouping";
+    public override string Name { get; set; } = "사용처 아이콘 묶음";
     public override string HelpText { get; set; } = "When use acquisition icons are displayed, how should they be grouped?";
     public override string Version { get; } = "1.11.0.10";
 }

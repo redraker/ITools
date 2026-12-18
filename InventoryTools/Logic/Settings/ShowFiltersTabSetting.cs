@@ -18,7 +18,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "ShowFiltersTab";
-        public override string Name { get; set; } = "Show 'All Lists' Tab?";
+        public override string Name { get; set; } = "전체 목록 탭 표시";
 
         public override string HelpText { get; set; } =
             "Should the main window show the tab called 'All Lists' containing all available lists in one tab?";

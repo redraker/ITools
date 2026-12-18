@@ -42,7 +42,7 @@ namespace InventoryTools.Ui.Pages
         }
 
         public override string Key { get; } = "data/characters";
-        public override string Name { get; } = "Characters/Retainers";
+        public override string Name { get; } = "캐릭터 및 집사";
 
         private ulong _selectedCharacter = 0;
         private uint _currentWorld = 0;

@@ -29,7 +29,7 @@ public class TooltipDisplayUnlockCharacterSetting : MultipleChoiceSetting<ulong>
 
     public override string Key { get; set; } = "TooltipDisplayUnlockCharacter";
     public override string Name { get; set; } = "Add Item Unlock Status (Characters)";
-    public override string HelpText { get; set; } = "When showing the unlock status on items, these characters will be displayed. Leave empty to display all characters.";
+    public override string HelpText { get; set; } = "해금 상태를 확인할 캐릭터를 선택합니다. 비워 두면 모든 캐릭터를 표시합니다.";
     public override string Version { get; } = "1.11.0.4";
     public override Dictionary<ulong, string> GetChoices(InventoryToolsConfiguration configuration)
     {

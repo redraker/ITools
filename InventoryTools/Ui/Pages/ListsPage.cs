@@ -39,7 +39,7 @@ namespace InventoryTools.Ui.Pages
         public override void Initialize() { }
 
         public override string Key { get; } = "data/lists";
-        public override string Name { get; } = "Lists";
+        public override string Name { get; } = "목록";
 
         public PopupMenu GetListMenu(FilterConfiguration configuration)
         {
@@ -209,7 +209,7 @@ namespace InventoryTools.Ui.Pages
                 .Where(c => c.FilterType == FilterType.CraftFilter && !c.CraftListDefault)
                 .ToList();
 
-            if (ImGui.CollapsingHeader("Item Lists", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
+            if (ImGui.CollapsingHeader("아이템 목록", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
             {
                 if (ImGui.Button("Import from Clipboard##itemlist"))
                 {

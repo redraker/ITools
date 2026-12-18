@@ -22,7 +22,7 @@ namespace InventoryTools.Logic.Settings
         public override string Name { get; set; } = "Add Market Average NQ/HQ Price";
 
         public override string HelpText { get; set; } =
-            "When hovering an item, should the tooltip contain the average market price for both NQ and HQ. Please make sure 'Automatically download prices' is enabled.";
+            "일반과 고품질의 장터 평균가를 표시합니다. 가격 자동 다운로드를 켜 두세요.";
         
         public override string Version => "1.7.0.0";
         

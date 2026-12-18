@@ -24,7 +24,7 @@ namespace InventoryTools.Logic.Settings
 
         public override string Key { get; set; } = "TooltipColor";
         public override string Name { get; set; } = "Text Colour";
-        public override string HelpText { get; set; } = "This is the colour of any text added to the item tooltip. You can give each tooltip module it's own colour by going into the tooltip's settings.";
+        public override string HelpText { get; set; } = "툴팁에 추가되는 글자의 기본 색상입니다. 각 기능에서 별도 색상을 지정할 수 있습니다.";
         public override string Version => "1.7.0.0";
     }
 }

@@ -18,7 +18,7 @@ namespace InventoryTools.Logic.Settings;
 
 public class TooltipUseInformationEnabledSetting : GenericBooleanSetting
 {
-    public TooltipUseInformationEnabledSetting(ILogger<TooltipUseInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationEnabled", "Use Information Enabled", "Should use information be shown in the tooltip? For example, the item is used in a recipe or as currency at a shop, etc", true, "1.11.0.11", logger, imGuiService)
+    public TooltipUseInformationEnabledSetting(ILogger<TooltipUseInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationEnabled", "사용처 표시", "Should use information be shown in the tooltip? For example, the item is used in a recipe or as currency at a shop, etc", true, "1.11.0.11", logger, imGuiService)
     {
     }
     public override string WizardName { get; } = "Show Use Information";
@@ -26,9 +26,9 @@ public class TooltipUseInformationEnabledSetting : GenericBooleanSetting
 
 public class TooltipUseInformationModifierSetting : GenericEnumChoiceSetting<TooltipSourceModifier>
 {
-    public TooltipUseInformationModifierSetting(ILogger<TooltipUseInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationModifier", "Use Information Modifier Key", "Should the tooltip only be shown if a modifier key is pressed?", TooltipSourceModifier.Always, new()
+    public TooltipUseInformationModifierSetting(ILogger<TooltipUseInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationModifier", "사용처 표시 키", "지정한 키를 누를 때만 정보를 표시할지 설정합니다.", TooltipSourceModifier.Always, new()
     {
-        {TooltipSourceModifier.Always, "Always"},
+        {TooltipSourceModifier.Always, "항상 표시"},
         {TooltipSourceModifier.Control, "Control"},
         {TooltipSourceModifier.Shift, "Shift"},
     }, "1.11.0.11", logger, imGuiService)
@@ -48,9 +48,9 @@ public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, Too
         _itemInfoRenderers = itemInfoRenderers.Where(c => c.RendererType == RendererType.Use).ToDictionary(c => c.Type, c => c);
         _choices = new Dictionary<SourceIconGrouping, string>()
         {
-            {SourceIconGrouping.Default, "Default"},
-            {SourceIconGrouping.Grouped, "Grouped"},
-            {SourceIconGrouping.Ungrouped, "Ungrouped"}
+            {SourceIconGrouping.Default, "기본값"},
+            {SourceIconGrouping.Grouped, "묶어서 표시"},
+            {SourceIconGrouping.Ungrouped, "개별 표시"}
         };
     }
 
@@ -255,10 +255,10 @@ public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, Too
     }
 
     public override string Key { get; set; } = "TooltipUseInformation";
-    public override string Name { get; set; } = "Use Information Configuration";
+    public override string Name { get; set; } = "사용처 상세 설정";
 
     public override string HelpText { get; set; } =
-        "If the use information tooltip is enabled, how should the various uses be ordered/displayed/etc?";
+        "사용처 유형의 표시 방식과 순서를 설정합니다.";
 
     public override string Version { get; } = "1.11.0.11";
 }

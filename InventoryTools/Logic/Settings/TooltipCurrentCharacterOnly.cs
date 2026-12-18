@@ -22,7 +22,7 @@ namespace InventoryTools.Logic.Settings
         public override string Name { get; set; } = "Limit to items on the current character?";
 
         public override string HelpText { get; set; } =
-            "Limits the information displayed on the tooltip to inventories belonging to the currently logged in character.";
+            "현재 접속한 캐릭터에게 속한 보관 위치만 툴팁에 표시합니다.";
         
         public override string Version => "1.7.0.0";
 

@@ -23,7 +23,7 @@ public partial class TooltipDisplayRetrieveAmountSetting : BooleanSetting
     public override string WizardName { get; } = "Amount to Retrieve";
 
     public override string HelpText { get; set; } =
-        "Should the amount required to be retrieved be shown in the tooltip?";
+        "현재 목록에서 아직 꺼내야 하는 수량을 표시합니다.";
     
     public override string Version => "1.7.0.0";
     

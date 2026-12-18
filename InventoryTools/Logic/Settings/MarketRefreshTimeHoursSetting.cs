@@ -30,7 +30,7 @@ namespace InventoryTools.Logic.Settings
         public override string Name { get; set; } = "Keep market prices for X hours";
 
         public override string WizardName { get; } = "Persist for X hours";
-        public override string HelpText { get; set; } = "How long should we store the market prices for before refreshing from universalis?";
+        public override string HelpText { get; set; } = "Universalis에서 다시 조회하기 전까지 가격을 보관할 시간입니다.";
         public override string Version => "1.7.0.0";
     }
 }

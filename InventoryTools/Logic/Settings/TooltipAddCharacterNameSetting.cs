@@ -22,7 +22,7 @@ namespace InventoryTools.Logic.Settings
         public override string Name { get; set; } = "Add Item Locations (Affix with Character Name)";
 
         public override string HelpText { get; set; } =
-            "When hovering an item and you have an amount owned by a retainer, should the owner of that retainer be affixed to that item?";
+            "집사가 아이템을 보관하고 있을 때 소유 캐릭터의 이름도 표시합니다.";
         
         public override string Version => "1.7.0.0";
 

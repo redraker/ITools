@@ -26,7 +26,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "HighlightWhen";
-        public override string Name { get; set; } = "Highlight When?";
+        public override string Name { get; set; } = "강조 표시 시점";
         public override string HelpText { get; set; } = "When highlighting is turned on for a list, should it always be active or should it only be active when a column is being searched in";
         
         public override Dictionary<HighlightWhen, string> Choices => _staticChoices;

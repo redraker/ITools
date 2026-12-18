@@ -75,7 +75,7 @@ public class TooltipCofferLootScopeSetting : Setting<List<InventorySearchScope>?
 
     public override string Key { get; set; } = "TooltipCofferLootScope";
     public override string Name { get; set; } = "Coffer Loot (Search Locations)";
-    public override string HelpText { get; set; } = "Which inventories should be searched when determining how many coffer loot items you already own?";
+    public override string HelpText { get; set; } = "상자 내용물의 보유 수량을 확인할 보관 위치를 선택합니다.";
     
     public override string Version => "1.12.0.0";
 }

@@ -23,6 +23,6 @@ public class TooltipDisplayUnlockSetting : BooleanSetting
 
     public override string Key { get; set; } = "TooltipDisplayUnlockSetting";
     public override string Name { get; set; } = "Add Item Unlock Status";
-    public override string HelpText { get; set; } = "If an item can be unlocked/acquired, shows if your characters have unlocked/acquired said item. Can be configured to show specific characters inside the configuration window.";
+    public override string HelpText { get; set; } = "해금이나 획득 여부를 확인할 수 있는 아이템의 캐릭터별 상태를 표시합니다.";
     public override string Version { get; } = "1.11.0.4";
 }
