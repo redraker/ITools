@@ -8,7 +8,7 @@
     "Sorting",
     "Filtering"
   ],
-  "InternalName": "InventoryTools",
+  "InternalName": "InventoryToolsKR",
   "RepoUrl": "https://github.com/redraker/ITools",
   "LoadPriority": 0,
   "CanUnloadAsync": false,
@@ -20,6 +20,6 @@
     "https://raw.githubusercontent.com/Critical-Impact/InventoryTools/main/InventoryTools/Images/screenshot3.png",
     "https://raw.githubusercontent.com/Critical-Impact/InventoryTools/main/InventoryTools/Images/screenshot4.png"
   ],
-  "Changelog": "설정 및 아이템 획득처 번역 추가, 가격 천 단위 콤마 표기",
+  "Changelog": "공식 플러그인 이름 충돌을 방지하기 위해 한국 전용 독립판으로 출시했습니다.",
   "AcceptsFeedback": false
 }
